@@ -66,7 +66,7 @@ public class Constants {
     }
 
     public static final String CREATE_DOCUMENT_URL = "/sap/c4c/api/v1/document-service/documents";
-    public static final String X_SAP_CRM_TOKEN = "*********";
+    public static final String X_SAP_CRM_TOKEN = "REPLACED_CRM_TOKEN";
     public static class CustomLogicErrorCode{
         public static final String CASE_SERVICE = "caseService_customLogic";
 
