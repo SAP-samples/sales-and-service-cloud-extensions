@@ -11,6 +11,8 @@ import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.web.server.ResponseStatusException;
 
 import javax.servlet.http.HttpServletRequest;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -37,9 +39,14 @@ class SessionInterceptorTest {
 
     @Test
     void preHandle_ValidToken_ShouldSetSessionAttributes() throws Exception {
-        // Arrange
-        final String dummyToken =
-                "****";
+        // Arrange - build a structurally valid JWT using standard Base64 (no extra library needed)
+        String headerJson = "{\"alg\":\"RS256\",\"typ\":\"JWT\"}";
+        String payloadJson = "{\"sub\":\"testuser\",\"user_id\":\"test-user-id\"," +
+                "\"given_name\":\"Test\",\"family_name\":\"User\",\"scope\":[\"admin\"]}";
+        Base64.Encoder encoder = Base64.getUrlEncoder().withoutPadding();
+        String encodedHeader = encoder.encodeToString(headerJson.getBytes(StandardCharsets.UTF_8));
+        String encodedPayload = encoder.encodeToString(payloadJson.getBytes(StandardCharsets.UTF_8));
+        final String dummyToken = encodedHeader + "." + encodedPayload + ".dummy-signature";
 
         Token token2 = Mockito.mock(Token.class);
         DefaultHttpDestination destination = Mockito.mock(DefaultHttpDestination.class);

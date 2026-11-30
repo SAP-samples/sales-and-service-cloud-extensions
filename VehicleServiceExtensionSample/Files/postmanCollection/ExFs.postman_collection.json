@@ -1328,7 +1328,7 @@
 							"bearer": [
 								{
 									"key": "token",
-									"value": "****",
+									"value": "dummyValue",
 									"type": "string"
 								}
 							]

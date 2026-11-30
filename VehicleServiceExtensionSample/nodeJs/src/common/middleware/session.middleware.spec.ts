@@ -4,6 +4,30 @@ import { SessionMiddleware } from './session.middleware';
 import { Test, TestingModule } from '@nestjs/testing';
 import { CustomLogger } from '../../logger/logger.service';
 import { ConfigService } from '@nestjs/config';
+import * as jwt from 'jsonwebtoken';
+
+const DUMMY_SECRET = 'dummy-secret-key';
+
+const dummyToken = jwt.sign(
+  {
+    sub: '1234567890',
+    user_id: 'test-user',
+    given_name: 'Test',
+    family_name: 'User',
+    scope: ['admin'],
+  },
+  DUMMY_SECRET,
+);
+
+const dummyTokenNoScope = jwt.sign(
+  {
+    sub: '1234567890',
+    user_id: 'test-user-no-scope',
+    given_name: 'Test',
+    family_name: 'User',
+  },
+  DUMMY_SECRET,
+);
 
 describe('SessionMiddleware', () => {
   let sessionMiddleware: SessionMiddleware;
@@ -37,8 +61,7 @@ describe('SessionMiddleware', () => {
       hostname: 'LOCALHOST',
       headers: {
         'accept-language': 'es',
-        Authorization:
-          'Bearer ****',
+        Authorization: `Bearer ${dummyToken}`,
       },
     };
     sessionMiddleware.use(req as any, {} as any, next);
@@ -65,8 +88,7 @@ describe('SessionMiddleware', () => {
         hostname: 'LOCALHOST',
         headers: {
           'accept-language': 'es',
-          Authorization:
-            'Bearer ****',
+          Authorization: `Bearer ${dummyTokenNoScope}`,
         },
       };
       sessionMiddleware.use(req as any, {} as any, next);
@@ -80,8 +102,7 @@ describe('SessionMiddleware', () => {
       hostname: 'LOCALHOST',
       headers: {
         'accept-language': 'es',
-        Authorization:
-          'Bearer ****',
+        Authorization: `Bearer ${dummyToken}`,
       },
     };
     sessionMiddleware.use(req as any, {} as any, next);
